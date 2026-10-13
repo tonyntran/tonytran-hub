@@ -105,3 +105,63 @@ describe('DirtyPWeek4 column', () => {
     expect(new Set(names.map((el) => el.className))).toEqual(new Set(['dirtyp-rk-name']))
   })
 })
+
+describe('DirtyPWeek5 column', () => {
+  const renderColumn = () => render(<CustomPostBody componentKey="dirty-p-week-5" />)
+
+  it('is registered', () => {
+    expect(CUSTOM_POST_KEYS).toContain('dirty-p-week-5')
+    expect(hasCustomPostBody('dirty-p-week-5')).toBe(true)
+  })
+
+  it('renders the headline', () => {
+    renderColumn()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/Week 5/i)
+  })
+
+  it('scopes all of its styles under a single root class', () => {
+    const { container } = renderColumn()
+    expect(container.querySelector('.dirtyp-w5')).toBeInTheDocument()
+  })
+
+  it('recaps all five games in two paragraphs each', () => {
+    const { container } = renderColumn()
+    const games = container.querySelectorAll('.dp5-game')
+    expect(games).toHaveLength(5)
+    games.forEach((game) => expect(game.querySelectorAll('.dp5-game-copy p')).toHaveLength(2))
+  })
+
+  it('renders ten power-ranking entries, each with a sparkline and an index bar', () => {
+    const { container } = renderColumn()
+    expect(container.querySelectorAll('.dp5-pr')).toHaveLength(10)
+    expect(container.querySelectorAll('.dp5-pr svg')).toHaveLength(10)
+    expect(container.querySelectorAll('.dp5-pr .dp5-field')).toHaveLength(10)
+  })
+
+  it('gives every team the good, the bad and the ugly', () => {
+    const { container } = renderColumn()
+    container.querySelectorAll('.dp5-pr').forEach((entry) => {
+      const labels = Array.from(entry.querySelectorAll('.dp5-gbu dt')).map((dt) => dt.textContent)
+      expect(labels).toEqual(['The good', 'The bad', 'The ugly'])
+    })
+  })
+
+  it('ranks Austin Clout Demons first', () => {
+    const { container } = renderColumn()
+    expect(container.querySelector('.dp5-pr .dp5-pr-name')).toHaveTextContent('Austin Clout Demons')
+  })
+
+  it('has no waiver-wire section', () => {
+    renderColumn()
+    expect(screen.queryByRole('heading', { name: /on the wire/i })).not.toBeInTheDocument()
+  })
+
+  it('does not single out the author team — this is written for the whole league', () => {
+    const { container } = renderColumn()
+    const entries = Array.from(container.querySelectorAll('.dp5-pr'))
+    expect(new Set(entries.map((el) => el.className))).toEqual(new Set(['dp5-pr']))
+    const names = Array.from(container.querySelectorAll('.dp5-pr-name'))
+    expect(new Set(names.map((el) => el.className))).toEqual(new Set(['dp5-pr-name']))
+    expect(container).not.toHaveTextContent(/my team/i)
+  })
+})

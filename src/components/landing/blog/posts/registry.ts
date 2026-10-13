@@ -13,7 +13,7 @@
  * rendering the result trips the React Compiler's "cannot create components during
  * render" rule, so the JSX references stay static.
  */
-export const CUSTOM_POST_KEYS = ['dirty-p-week-4'] as const
+export const CUSTOM_POST_KEYS = ['dirty-p-week-4', 'dirty-p-week-5'] as const
 
 export type CustomPostKey = (typeof CUSTOM_POST_KEYS)[number]
 

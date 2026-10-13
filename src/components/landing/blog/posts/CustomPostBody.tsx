@@ -1,4 +1,5 @@
 import { DirtyPWeek4 } from './DirtyPWeek4'
+import { DirtyPWeek5 } from './DirtyPWeek5'
 
 interface Props {
   componentKey: string | null | undefined
@@ -16,6 +17,8 @@ export function CustomPostBody({ componentKey }: Props) {
   switch (componentKey) {
     case 'dirty-p-week-4':
       return <DirtyPWeek4 />
+    case 'dirty-p-week-5':
+      return <DirtyPWeek5 />
     default:
       return null
   }
