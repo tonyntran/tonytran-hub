@@ -1,0 +1,13 @@
+[
+  {
+    "name": "Private app",
+    "description": "Only reachable on my tailnet",
+    "url": "https://my-machine.my-tailnet.ts.net",
+    "healthUrl": "http://127.0.0.1:3000"
+  },
+  {
+    "name": "Public site",
+    "description": "Checked at the same address the browser opens",
+    "url": "https://example.com"
+  }
+]
