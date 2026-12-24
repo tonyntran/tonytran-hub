@@ -88,7 +88,7 @@ describe('Sidebar', () => {
     const aboutBlock = makeBlock({
       type: 'about',
       title: 'About',
-      metadata: { avatar_url: '', location: 'Based in the US' },
+      metadata: { avatar_url: '', location: 'Based in the US', resume_url: null },
     })
     render(<Sidebar aboutBlock={aboutBlock} contactBlocks={[]} visible={true} />)
     expect(screen.getByText('Tony Tran')).toBeInTheDocument()
@@ -121,7 +121,7 @@ describe('About', () => {
     const block = makeBlock({
       type: 'about',
       title: 'About',
-      metadata: { avatar_url: '', location: 'US' },
+      metadata: { avatar_url: '', location: 'US', resume_url: null },
       body_md: 'Developer with a passion for building.',
     })
     render(<About block={block} />)

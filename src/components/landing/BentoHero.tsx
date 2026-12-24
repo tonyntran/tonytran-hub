@@ -11,7 +11,7 @@ export function BentoHero({ block }: Props) {
 
   return (
     <AnimatedCard className="landing-card landing-bento-hero" delay={0}>
-      <div className="landing-bento-hello">// Hello, world</div>
+      <div className="landing-bento-hello">{'// Hello, world'}</div>
       <div className="landing-bento-title">
         Building things<br />for the web
       </div>

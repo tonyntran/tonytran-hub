@@ -10,8 +10,6 @@ interface Props {
 }
 
 export function Hero({ block }: Props) {
-  if (!block) return null
-
   const avatarRef = useRef<HTMLDivElement>(null)
 
   const scrollToPortfolio = () => {
@@ -35,6 +33,8 @@ export function Hero({ block }: Props) {
     window.addEventListener('mousemove', onMouseMove)
     return () => window.removeEventListener('mousemove', onMouseMove)
   }, [])
+
+  if (!block) return null
 
   return (
     <section className="landing-hero" id="heroSection">
