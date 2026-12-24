@@ -4,6 +4,26 @@ One page linking to all my apps, showing which are up. It runs in its own contai
 behind Tailscale, which is the only access control. It is not part of the Next.js
 site: Vercel never serves anything in this folder.
 
+## What it does
+
+- `/` renders one card per app in `config/apps.json`, in file order. The list is read
+  on every load.
+- The page then asks `/status?app=<name>` once per app. Each check runs on the server
+  and answers `{"up": true, "detail": ""}`, so a slow app never holds up the others.
+- A broken app list shows an error on the page naming the bad entry.
+
+## Files
+
+| File | What it holds |
+| --- | --- |
+| `page.html` | All page layout, styles and browser code. Start here for a redesign. |
+| `server.ts` | Status checks, app list validation, and the card markup (`renderApps`). |
+| `config/apps.json` | The real app list (gitignored). |
+| `compose.yaml` | Port and container settings. |
+
+The browser code in `page.html` finds cards by `data-app` and `.status[data-state]`.
+Keep those when changing the markup, or change both files together.
+
 ## Add an app
 
 Add one entry to `config/apps.json` and reload the page. No restart needed.
@@ -44,18 +64,18 @@ login wall (401/403). Anything else is down.
    curl -sI http://127.0.0.1:3100 | head -1    # HTTP/1.1 200 OK
    ```
 
-4. Put Tailscale in front on port 8443. This leaves an existing app on 443 alone.
+4. Put Tailscale in front on port 8444. This leaves an existing app on 443 alone.
    Use `serve`, never `funnel`: funnel would make the page public.
 
    ```sh
-   sudo tailscale serve --bg --https=8443 http://127.0.0.1:3100
+   sudo tailscale serve --bg --https=8444 http://127.0.0.1:3100
    tailscale serve status
    ```
 
-5. Open `https://<machine>.<tailnet>.ts.net:8443` on a device in the tailnet.
+5. Open `https://<machine>.<tailnet>.ts.net:8444` on a device in the tailnet.
 
 Update: get the new code, then run `docker compose up -d --build`.
-Remove: `docker compose down` and `sudo tailscale serve --https=8443 off`.
+Remove: `docker compose down` and `sudo tailscale serve --https=8444 off`.
 
 ## How it reaches the other apps
 
