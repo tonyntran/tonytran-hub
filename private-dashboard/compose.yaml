@@ -1,0 +1,16 @@
+services:
+  dashboard:
+    build: .
+    container_name: private-dashboard
+    restart: unless-stopped
+    # Linux host networking: 127.0.0.1 in here is the machine's own loopback, so
+    # health checks reach apps published only on 127.0.0.1. There is no "ports:"
+    # on purpose; the server itself listens on 127.0.0.1 only.
+    network_mode: host
+    environment:
+      HOST: 127.0.0.1
+      PORT: 3100
+    volumes:
+      # Mount the folder, not the file: editors replace a file when saving, which
+      # leaves a single-file mount pointing at the old copy.
+      - ./config:/app/config:ro

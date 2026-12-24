@@ -32,3 +32,7 @@ next-env.d.ts
 
 # espn research output (personal league data, not app content)
 scripts/espn-output/
+
+# private dashboard: real app list and tailnet hostnames (this repo is public)
+private-dashboard/config/*
+!private-dashboard/config/apps.example.json
