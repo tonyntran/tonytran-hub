@@ -2,7 +2,7 @@
 
 import { useTheme } from 'next-themes'
 import { Sun, Moon } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useMounted } from '@/lib/useMounted'
 
 interface Props {
   className?: string
@@ -10,9 +10,7 @@ interface Props {
 
 export function ThemeToggle({ className = '' }: Props) {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => setMounted(true), [])
+  const mounted = useMounted()
 
   if (!mounted) return null
 

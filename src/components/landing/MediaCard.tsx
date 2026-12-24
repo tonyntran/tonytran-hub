@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
 import type { ContentBlock, ProjectMetadata } from '@/lib/types'
+import { useMounted } from '@/lib/useMounted'
 import { AnimatedCard } from './AnimatedCard'
 import { MarkdownContent } from './MarkdownContent'
 import { FantasyFootballPreview } from './previews/FantasyFootballPreview'
@@ -64,9 +65,8 @@ function MockApp() {
 export function MediaCard({ block, className = '', hasVideo = false, index = 0 }: Props) {
   const cardRef = useRef<HTMLDivElement>(null)
   const { theme } = useTheme()
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => setMounted(true), [])
+  const mounted = useMounted()
+  const [now] = useState(() => Date.now())
 
   // Use dark gradients during SSR to match server render, then swap after mount
   const gradients = mounted && theme === 'light' ? LIGHT_GRADIENTS : GRADIENTS
@@ -96,7 +96,7 @@ export function MediaCard({ block, className = '', hasVideo = false, index = 0 }
         <div className="landing-media-info">
           <div className="landing-media-title">{block.title}</div>
           <div className="landing-media-meta">
-            {meta.tech_stack[0] ?? 'Project'} &middot; {new Date(block.created_at || Date.now()).getFullYear()}
+            {meta.tech_stack[0] ?? 'Project'} &middot; {new Date(block.created_at || now).getFullYear()}
           </div>
           {block.body_md && (
             <MarkdownContent className="landing-media-desc">{block.body_md}</MarkdownContent>
